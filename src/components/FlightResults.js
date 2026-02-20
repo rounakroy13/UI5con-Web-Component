@@ -145,7 +145,7 @@ const FlightResults = ({ flights, searchData, onSelectFlight }) => {
               {/* Additional Info */}
               <FlexBox style={{ marginTop: '15px', gap: '10px', flexWrap: 'wrap' }}>
                 {flight.amenities.map((amenity, idx) => (
-                  <Tag key={idx} colorScheme="7" style={{ fontSize: '12px' }}>
+                  <Tag key={idx} design="Positive" colorScheme="7" style={{ fontSize: '12px' }}>
                     {amenity}
                   </Tag>
                 ))}
