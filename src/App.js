@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
 import { ThemeProvider } from '@ui5/webcomponents-react';
 import { ShellBar, Avatar } from '@ui5/webcomponents-react';
+import { ShellBarItem } from '@ui5/webcomponents-react';
+import '@ui5/webcomponents-icons/dist/heart.js';
+// import '@ui5/webcomponents-icons/dist/itinerary.js';
 import FlightSearch from './components/FlightSearch';
 import FlightResults from './components/FlightResults';
 import BookingForm from './components/BookingForm';
 import BookingConfirmation from './components/BookingConfirmation';
 import '@ui5/webcomponents-icons/dist/flight.js';
 import './App.css';
+import { airplanelogo1, airplanelogo2, airplanelogo3, airplanelogo4, airplanelogo5, flight } from './assets';
 
 function App() {
   const [currentView, setCurrentView] = useState('search');
@@ -18,11 +22,11 @@ function App() {
   // Mock flight data generator
   const generateMockFlights = (search) => {
     const airlines = [
-      { name: 'Air Global', logo: 'https://via.placeholder.com/40/0070f2/ffffff?text=AG' },
-      { name: 'Sky Airways', logo: 'https://via.placeholder.com/40/ff6b6b/ffffff?text=SA' },
-      { name: 'Ocean Airlines', logo: 'https://via.placeholder.com/40/4ecdc4/ffffff?text=OA' },
-      { name: 'Continental Express', logo: 'https://via.placeholder.com/40/95e1d3/ffffff?text=CE' },
-      { name: 'Pacific Wings', logo: 'https://via.placeholder.com/40/f38181/ffffff?text=PW' }
+      { name: 'Air Global', logo: airplanelogo1 },
+      { name: 'Sky Airways', logo: airplanelogo2 },
+      { name: 'Ocean Airlines', logo: airplanelogo3 },
+      { name: 'Continental Express', logo: airplanelogo4 },
+      { name: 'Pacific Wings', logo: airplanelogo5 }
     ];
 
     const amenities = [
@@ -97,17 +101,22 @@ function App() {
       <div className="App">
         <ShellBar
           primaryTitle="Flight Booking System"
-          logo={<img src="https://via.placeholder.com/40/0070f2/ffffff?text=✈" alt="Logo" />}
+          logo={<img src={flight} alt="Logo" />}
           profile={<Avatar icon="flight" />}
           showNotifications
           showProductSwitch
           style={{ marginBottom: '20px' }}
-        />
+        >
+          <ShellBarItem icon="heart" text="Wishlist" />
+          <ShellBarItem  text="My Trips" />
+        </ShellBar>
 
-        <div style={{ 
-          minHeight: 'calc(100vh - 100px)', 
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          padding: '20px 0'
+        <div style={{
+          minHeight: 'calc(100vh - 100px)',
+          padding: '20px',
+          width: '100%',
+          maxWidth: '900px',
+          margin: '0 auto',
         }}>
           {currentView === 'search' && (
             <FlightSearch onSearch={handleSearch} />
@@ -116,8 +125,8 @@ function App() {
           {currentView === 'results' && (
             <>
               <FlightSearch onSearch={handleSearch} />
-              <FlightResults 
-                flights={flights} 
+              <FlightResults
+                flights={flights}
                 searchData={searchData}
                 onSelectFlight={handleSelectFlight}
               />
@@ -145,7 +154,8 @@ function App() {
           textAlign: 'center',
           padding: '20px',
           background: '#f5f5f5',
-          borderTop: '1px solid #e0e0e0'
+          borderTop: '1px solid #e0e0e0',
+          width: '100%'
         }}>
           <p style={{ margin: 0, color: '#666' }}>
             © 2026 Flight Booking System | Built with UI5 Web Components for React
